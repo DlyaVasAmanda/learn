@@ -135,7 +135,7 @@ main{max-width:880px;margin:0 auto;padding:20px 16px 80px;display:flex;flex-dire
 .q{display:flex;gap:10px}
 .q .n{font-family:var(--font-display);font-size:13px;color:var(--muted);min-width:20px;padding-top:2px}
 .q .txt{flex:1}
-.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 0 30px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:10px 0 0 30px}
 .opt{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 10px;text-align:left}
 .opt:hover:not(:disabled){border-color:var(--accent)}
 .opt.right{background:var(--good);color:#fff;border-color:var(--good)}
@@ -258,12 +258,17 @@ const BADGES = [
   {id:"words30",ico:"30", name:"Словарный запас",     desc:"Отметить 30 слов как выученные"},
   {id:"fixer",  ico:"↺",  name:"Работа над ошибками", desc:"Исправить 5 ошибок во вкладке «Ошибки»"},
   {id:"L1",     ico:"7",  name:"Риск-менеджер",       desc:"Пройти урок 1 (лексика Unit 7)"},
+  {id:"L2",     ico:"if", name:"Мастер условий",      desc:"Пройти урок 2 (грамматика Unit 7)"},
+  {id:"L3",     ico:"7+", name:"Без паники",          desc:"Пройти урок 3 (фразы Unit 7)"},
+  {id:"L4",     ico:"8",  name:"Decision-maker",      desc:"Пройти урок 4 (лексика Unit 8)"},
+  {id:"L5",     ico:"ing",name:"-ing или to",         desc:"Пройти урок 5 (грамматика Unit 8)"},
+  {id:"L6",     ico:"8+", name:"Дипломат",            desc:"Пройти урок 6 (фразы и письмо Unit 8)"},
   {id:"lvl4",   ico:"A",  name:"Аналитик",            desc:"Дойти до уровня Analyst"}
 ];
 
 const LESSONS = [
 {
-  id:"L1", dow:"Ср", day:"18.11", title:"Лексика Unit 7", sub:"7.1 Managing and minimising risk · 7.2 Risk in investment", ready:true,
+  id:"L1", dow:"Пн", day:"07.12", pages:"7.1–7.2, с. 67–71", title:"Лексика Unit 7", sub:"7.1 Managing and minimising risk · 7.2 Risk in investment", ready:true,
   vocab:[
     {g:"Сочетания с risk (7.1, упр. 6A)", w:[
       ["take a (calculated) risk","(сознательно) рискнуть","не make a risk"],
@@ -358,11 +363,389 @@ const LESSONS = [
     ]}
   ]
 },
-{id:"L2", dow:"Чт", day:"19.11", title:"Грамматика Unit 7", sub:"Second, third и mixed conditionals · альтернативы if", ready:false},
-{id:"L3", dow:"Ср", day:"25.11", title:"Фразы 7.3–7.5 + Workshop 7 + Review 7", sub:"Talking about risk · Analysing risks · Accident report · мини-тест", ready:false},
-{id:"L4", dow:"Чт", day:"26.11", title:"Лексика Unit 8", sub:"8.1 Decisions · 8.2 Better decision-making", ready:false},
-{id:"L5", dow:"Ср", day:"02.12", title:"Грамматика и фразы Unit 8 + Workshop 8 + Review 8", sub:"to + infinitive / -ing · как не повторять слова · мини-тест", ready:false},
-{id:"L6", dow:"Чт", day:"03.12", title:"Пробная контрольная 7+8", sub:"Полный формат теста с подсчётом баллов", ready:false}
+{
+  id:"L2", dow:"Пн", day:"07.12", pages:"7.2 и Grammar reference, с. 123–124", title:"Грамматика Unit 7", sub:"Second, third и mixed conditionals · альтернативы if", ready:true,
+  vocab:[],
+  sections:[
+    {id:"A", type:"mcq", title:"Conditionals: choose the correct form", sub:"Второй, третий и смешанный условные. Смотри, к какому времени относится условие и к какому результат.", items:[
+      {q:"If he ___ a teenager today, Harry Markowitz probably wouldn't have spent his childhood playing the violin.", o:["is","were","had been","would be"], a:1, ex:"Смешанный: условие нереально сейчас (If + Past Simple), результат в прошлом (would have + V3)."},
+      {q:"If Markowitz ___ up a conversation with a stockbroker, we wouldn't apply his economic thinking to markets today.", o:["didn't strike","hadn't struck","wouldn't strike","doesn't strike"], a:1, ex:"Смешанный: условие в прошлом (Past Perfect), результат сейчас (would + V, today)."},
+      {q:"Investors are cautious and would only take on more risk if they ___ a higher reward.", o:["are promised","were promised","had been promised","would be promised"], a:1, ex:"Второй тип: If + Past Simple, would + V. Гипотеза о настоящем."},
+      {q:"If Markowitz hadn't made a key contribution to economics, he ___ a Nobel prize in 1990.", o:["wouldn't receive","wouldn't have received","didn't receive","hadn't received"], a:1, ex:"Третий тип: оба события в прошлом (1990). If + Past Perfect, would have + V3."},
+      {q:"If it weren't so difficult to find investors in the current climate, we ___ our business by now.", o:["would set up","would have set up","had set up","will set up"], a:1, ex:"Смешанный (Grammar reference): нереальное настоящее → нереальный результат в прошлом. by now подсказывает would have + V3."},
+      {q:"He ___ an accountant if he weren't so good at maths.", o:["wouldn't become","wouldn't have become","didn't become","won't become"], a:1, ex:"Смешанный: он хорош в математике (сейчас, постоянно) → поэтому стал бухгалтером (прошлое)."},
+      {q:"If the building had been heavier, it ___ during the earthquake.", o:["would collapse","would have collapsed","collapsed","will collapse"], a:1, ex:"Третий тип: всё в прошлом (during the earthquake)."},
+      {q:"If I ___ better at English, it would have helped me get a better job when I left university.", o:["am","were","had been better","would be"], a:1, ex:"Смешанный: If + Past Simple (я и сейчас не силён в английском) → результат в прошлом (would have helped)."},
+      {q:"We ___ more money in the company if we had it.", o:["would invest","would have invested","invested","will invest"], a:0, ex:"Второй тип: If + Past Simple, would + V."},
+      {q:"They wouldn't be in so much trouble right now if they ___ a full risk assessment.", o:["did","had done","would do","have done"], a:1, ex:"Смешанный: прошлое действие (had done) → результат сейчас (right now)."}
+    ]},
+    {id:"B", type:"match", title:"Match the sentence halves (7.2, упр. 7)", sub:"Предложения из учебника. Обрати внимание, какой тип условного получается.", options:["the world would look very different today.","if she hadn't met the right people.","he wouldn't have become interested in the economics of uncertainty.","if Zurich wasn't such an expensive city.","if I weren't so hopeless at maths.","it would probably make you more in the long term."], items:[
+      {q:"If Descartes hadn't inspired Harry Markowitz,", a:2, ex:"Третий тип."},
+      {q:"If there hadn't been a major financial crisis in 2008,", a:0, ex:"Смешанный: прошлое → сейчас (today)."},
+      {q:"If you invested that money in real estate rather than stocks,", a:5, ex:"Второй тип."},
+      {q:"She wouldn't be where she is today", a:1, ex:"Смешанный: прошлое → сейчас."},
+      {q:"We wouldn't have spent our entire travel budget on one trip", a:3, ex:"Смешанный: сейчас → прошлое."},
+      {q:"I wouldn't have failed the economics module", a:4, ex:"Смешанный: сейчас → прошлое."}
+    ]},
+    {id:"C", type:"match", title:"Match the sentence halves (Review 7)", sub:"Упражнение со страницы Review 7, с. 110.", options:["it would have helped me get a better job when I left university.","if Joshua hadn't found that investor.","if they had done a full risk assessment.","I would be fully qualified by now.","he wouldn't be so successful today.","if we had it."], items:[
+      {q:"If he hadn't worked so hard,", a:4},
+      {q:"We wouldn't have been able to set up the company in 2012", a:1},
+      {q:"If I were better at English,", a:0},
+      {q:"We would invest more money in the company", a:5},
+      {q:"If I had taken that course last year,", a:3},
+      {q:"They wouldn't be in so much trouble right now", a:2}
+    ]},
+    {id:"D", type:"mcq", title:"Alternatives to if (7.5)", sub:"Предложения из Grammar reference, с. 124.", items:[
+      {q:"___ a spillage has been cleaned up, the supervisor must double-check it.", o:["Even if","Unless","In case of","Provided"], a:0, ex:"even if = даже если (неожиданное или трудное условие)."},
+      {q:"He can continue to work ___ the company nurse says it is OK.", o:["unless","provided that","even if","whether or not"], a:1, ex:"provided that / providing that / as long as / only if = только при условии."},
+      {q:"All staff should have further training, ___ they operate machines.", o:["whether or not","unless","in case","as long"], a:0, ex:"whether or not = независимо от того, (не)."},
+      {q:"___ accident, please notify the supervisor immediately.", o:["In case","In case of","Unless","Provided"], a:1, ex:"in case of + существительное (в объявлениях) = в случае."},
+      {q:"Wear protective gloves ___ the bottles break.", o:["in case","in case of","unless","even"], a:0, ex:"in case + предложение = на случай, если (меры заранее)."},
+      {q:"The machine won't work again ___ the engineer can repair it.", o:["if","unless","provided","in case"], a:1, ex:"unless = if not, если не."},
+      {q:"Employees should change the machine speed ___ they have had extra training.", o:["only if","even if","unless","in case of"], a:0, ex:"only if = только если."},
+      {q:"A: Are you coming back to work tomorrow? B: Not ___ the nurse says my hand is better.", o:["if","unless","provided","whether"], a:1, ex:"Not unless = только если."},
+      {q:"You can use the company car ___ you return it by Friday.", o:["as long as","even if","unless","in case of"], a:0, ex:"as long as = при условии, что."}
+    ]}
+  ]
+},
+{
+  id:"L3", dow:"Пн", day:"07.12", pages:"7.3–7.5 и Review 7, с. 72–76, 110", title:"Фразы Unit 7 + Review 7", sub:"Talking about risk · Analysing risks · Accident report", ready:true,
+  vocab:[],
+  sections:[
+    {id:"A", type:"gap", title:"Talking about risk (7.3, упр. 7A)", sub:"Впиши фразу из рамки.", bank:["as and when","as it comes","as they arise","for everything","foresee","scaremongering","time-consuming and expensive","what might happen"], items:[
+      {q:"We can deal with issues ___ on the day.", a:["as they arise"]},
+      {q:"We could hire temporary staff ___ we need to.", a:["as and when"]},
+      {q:"It's impossible for us to ___ every problem that might arise.", a:["foresee"]},
+      {q:"We'll take it ___; work extra hours.", a:["as it comes"]},
+      {q:"I think you're probably paying too much attention to the media's ___.", a:["scaremongering"]},
+      {q:"There's no knowing ___.", a:["what might happen"]},
+      {q:"We can't plan ___.", a:["for everything"]},
+      {q:"Trying to imagine every possible problem, and then prepare for it, would be incredibly ___.", a:["time-consuming and expensive"]}
+    ]},
+    {id:"B", type:"match", title:"Match the sentence halves (7.3, упр. 7B)", sub:"Фразы risk-sensitive подхода.", options:["is that the whole day is ruined.","all bases.","for all eventualities.","by considering all the possibilities.","the unexpected.","we'll seem more professional.","give us a lot of confidence.","doing damage limitation."], items:[
+      {q:"We need to be prepared", a:2},
+      {q:"The worst case scenario", a:0},
+      {q:"We should expect", a:4},
+      {q:"We need to cover", a:1},
+      {q:"We're not being over-cautious", a:3},
+      {q:"We're just", a:7},
+      {q:"If we're prepared for anything,", a:5},
+      {q:"Those plans", a:6}
+    ]},
+    {id:"C", type:"gap", title:"Analysing risks (7.4, упр. 4A)", sub:"Фразы со встречи по рискам и матрице вероятности и последствий.", bank:["address","catastrophic","establish which risks","identified","impact","likely","our radar","probability","to analyse","urgent"], items:[
+      {q:"We need ___ the situation so we can better understand the possible risks.", a:["to analyse"]},
+      {q:"I'd like to look into things that can go wrong as I feel there may be some not on ___.", a:["our radar"]},
+      {q:"We can use various methods to ___ we're facing.", a:["establish which risks"]},
+      {q:"From our analysis we ___ three main areas of risk.", a:["identified"]},
+      {q:"There's a medium level of ___ that it will happen, and if it does the impact will be low.", a:["probability"]},
+      {q:"There's a medium level of probability that it will happen, and if it does the ___ will be low.", a:["impact"]},
+      {q:"It's very ___ that this will happen, so we obviously want to avoid that.", a:["likely"]},
+      {q:"If that happens and we're not ready, the effect would be ___.", a:["catastrophic"]},
+      {q:"Let's ___ this one next week.", a:["address"]},
+      {q:"There is an ___ need to mitigate this one as soon as possible. We're going to prioritise this.", a:["urgent"]}
+    ]},
+    {id:"D", type:"gap", title:"Accident report: headings (7.5, упр. 2)", sub:"Заголовки разделов отчёта о происшествии.", bank:["avoid","causes","details","injuries","involved","location"], items:[
+      {q:"FACTS. Person(s) ___: Joseph Cottrel, Machine Operator", a:["involved"]},
+      {q:"Date, time and ___: Monday 1st August, Factory B, Station 12", a:["location"]},
+      {q:"Full ___ of incident", a:["details"]},
+      {q:"___ and treatment", a:["injuries"]},
+      {q:"ANALYSIS. ___ of incident", a:["causes"]},
+      {q:"RECOMMENDATIONS. How to ___ it in future", a:["avoid"]}
+    ]},
+    {id:"E", type:"mcq", title:"Review 7: choose the correct option", sub:"Упражнения 1 и 3 со страницы Review 7 и подходы к риску.", items:[
+      {q:"We took a ___ risk when we invested in the new equipment.", o:["forward","calculated","preventive"], a:1},
+      {q:"By moving the factory abroad, we ___ the risk of losing quality control.", o:["ran","suffered","managed"], a:0},
+      {q:"They recommended some preventive ___ to manage the risks involved.", o:["analysis","measures","hazards"], a:1},
+      {q:"How much damage did the factory ___ in the fire last week?", o:["pose","suffer","risk"], a:1},
+      {q:"The old equipment ___ a serious threat to safety.", o:["suffers","runs","poses"], a:2},
+      {q:"A risk ___ must be carried out before any work can start.", o:["analysis","solutions","measures"], a:0},
+      {q:"Thanks to the ___ thinking of the CEO, the company is now ahead of its rivals.", o:["calculated","preventive","forward"], a:2},
+      {q:"When we ___ the hazards, we had no idea that the building itself would be a problem.", o:["tested","prevented","assessed"], a:2},
+      {q:"There's no ___ what might happen.", o:["knowledge","knowing","known"], a:1},
+      {q:"The worst ___ scenario is that we lose the contract.", o:["option","case","scaremongering"], a:1},
+      {q:"We should be able to deal with issues as they ___.", o:["expect","arise","foresee"], a:1},
+      {q:"We can't plan for ___.", o:["anything","something","everything"], a:2},
+      {q:"It's always a good idea to expect the ___.", o:["limitations","eventualities","unexpected"], a:2},
+      {q:"We need to ___ all bases if possible.", o:["cover","prepare","make"], a:0},
+      {q:"«Take on the event and deal with any problems as they arise.» This is a ___ approach.", o:["risk-tolerant","risk-sensitive","risk-averse"], a:0, ex:"risk-tolerant: берём и решаем проблемы по ходу."},
+      {q:"«Consider all possible problems before deciding whether to take on the event.» This is a ___ approach.", o:["risk-tolerant","risk-sensitive","calculated"], a:1, ex:"risk-sensitive: сначала продумываем все возможные проблемы."}
+    ]}
+  ]
+},
+{
+  id:"L4", dow:"Пн", day:"07.12", pages:"8.1–8.2 и Review 8, с. 77–80, 111", title:"Лексика Unit 8", sub:"8.1 Decisions · DECIDE · словообразование · 8.2 intuition, bias", ready:true,
+  vocab:[
+    {g:"Решения (8.1, упр. 6)", w:[
+      ["a gut feeling","интуиция, внутреннее чувство","have a gut feeling that…"],
+      ["decision-making","принятие решений","не decision-doing"],
+      ["decision-maker","тот, кто принимает решения"],
+      ["drive success","вести к успеху"],
+      ["end up + -ing","в итоге (сделать)","end up leaving it to others"],
+      ["give the go-ahead","дать «добро», разрешить"],
+      ["pull together","собрать, свести воедино (данные)"],
+      ["settle on","остановиться на (варианте)"],
+      ["the way forward","путь вперёд, дальнейший план"],
+      ["bricks and mortar store","обычный (физический) магазин"],
+      ["indecisive","нерешительный"]
+    ]},
+    {g:"Модель DECIDE (8.1, упр. 7)", w:[
+      ["Define the problem","определить проблему"],
+      ["Establish the criteria / constraints","установить критерии и ограничения"],
+      ["Consider / collect the alternative options","рассмотреть и собрать варианты"],
+      ["Identify the best alternative","выбрать лучший вариант"],
+      ["Develop and implement a plan of action","разработать и выполнить план"],
+      ["Evaluate and monitor the solution","оценить и отслеживать решение"]
+    ]},
+    {g:"Словообразование (8.1, упр. 8)", w:[
+      ["make → decision-making / decision-maker","принятие решений / тот, кто решает"],
+      ["constrain → constraint(s)","ограничение"],
+      ["alternate → alternative","вариант, альтернатива","не alternation"],
+      ["consider → reconsider / consideration","пересмотреть / рассмотрение"],
+      ["examine → examining / examination","изучая / изучение, проверка"],
+      ["feel → feeling","чувство: a gut feeling"]
+    ]},
+    {g:"8.2 Better decision-making", w:[
+      ["intuition","интуиция","= insight"],
+      ["pros and cons","плюсы и минусы","= positives and negatives"],
+      ["specifics","конкретные детали"],
+      ["outcome","исход, результат","= result"],
+      ["(cognitive) bias","(когнитивное) искажение, предвзятость","= prejudice"],
+      ["company performance","показатели, результаты компании","не «выступление»"]
+    ]}
+  ],
+  sections:[
+    {id:"A", type:"gap", title:"Complete the sentences (8.1, упр. 6)", sub:"Фразы из видео про The Idle Man.", bank:["a gut feeling","decision-making","drive success","end up","give the go-ahead","pulling together","settled on","the way forward"], items:[
+      {q:"I believe ___ is to open a bricks and mortar store as a marketing channel.", a:["the way forward"]},
+      {q:"He had ___ that the online business also needed a physical shop.", a:["a gut feeling"]},
+      {q:"They ___ the second location because it was cheaper than their first choice.", a:["settled on"]},
+      {q:"Good decision-making is about ___ relevant data and then analysing the different options.", a:["pulling together"]},
+      {q:"The CEO is the key decision-maker and has to ___.", a:["give the go-ahead","give the go ahead"]},
+      {q:"People who are indecisive or scared of ___ often leave it to others to take decisions.", a:["decision-making"]},
+      {q:"People who are indecisive often ___ leaving it to others to take decisions.", a:["end up"]},
+      {q:"The future business trends that will ___ are artificial intelligence and welcoming Generation Z.", a:["drive success"]}
+    ]},
+    {id:"B", type:"define", title:"The DECIDE model", sub:"Глагол для каждого шага модели, по порядку букв D-E-C-I-D-E.", items:[
+      {q:"Step 1 (D): ___ the problem.", a:["define"]},
+      {q:"Step 2 (E): ___ or list all the criteria or constraints.", a:["establish"]},
+      {q:"Step 3 (C): ___ or collect all the alternative options.", a:["consider"]},
+      {q:"Step 4 (I): ___ the best alternative.", a:["identify"]},
+      {q:"Step 5 (D): ___ and implement a plan of action.", a:["develop"]},
+      {q:"Step 6 (E): ___ and monitor your solution, examine feedback and reconsider when necessary.", a:["evaluate"]}
+    ]},
+    {id:"C", type:"gap", title:"Word building (8.1, упр. 8 + тест учителя)", sub:"Образуй нужную форму от слова в скобках.", items:[
+      {q:"How good are you at decision-___ in general? (MAKE)", a:["making"]},
+      {q:"When was the last time you listed all the criteria or ___? (CONSTRAIN)", a:["constraints"]},
+      {q:"…and considered all the ___ options when making a decision? (ALTERNATE)", a:["alternative"]},
+      {q:"When was the last time you regretted making the wrong decision and had to ___ it? (CONSIDER)", a:["reconsider"]},
+      {q:"When ___ a tough situation, do you think it's better to make the wrong decision than do nothing? (EXAMINE)", a:["examining"]},
+      {q:"Why are some people indecisive compared to others who like to make decisions quickly following a gut ___? (FEEL)", a:["feeling"]},
+      {q:"Verb → noun: consider → ___", a:["consideration"]},
+      {q:"Verb → noun: examine → ___", a:["examination"]},
+      {q:"Verb → noun: decide → ___", a:["decision"]},
+      {q:"Verb → noun: constrain → ___", a:["constraint"]},
+      {q:"Verb → noun (вариант): alternate → ___", a:["alternative"]},
+      {q:"The person who makes decisions: a decision-___", a:["maker"]}
+    ]},
+    {id:"D", type:"define", title:"Complete the missing words (Review 8, упр. 1)", sub:"Слова с пропущенными буквами, как на странице Review 8.", items:[
+      {q:"First, you must recognise and ___ a problem that needs a decision instead of ignoring it.", a:["define"]},
+      {q:"In addition, you need to pull ___ all the data required to make that decision.", a:["together"]},
+      {q:"Remember not to ignore your ___ because if it feels right, it often is.", a:["gut-feeling","gut feeling"]},
+      {q:"Effective decision-makers will quickly ___ the best alternative.", a:["identify"]},
+      {q:"…and will go on to ___ and monitor the solutions they come up with.", a:["evaluate"]},
+      {q:"Finally, when you ___ feedback, be prepared to change your mind.", a:["examine"]},
+      {q:"Be prepared to ___ your decision in order to resolve a problem.", a:["reconsider"]}
+    ]},
+    {id:"E", type:"match", title:"Match the synonyms (тест учителя)", sub:"Подбери синоним.", options:["insight","result","positives and negatives","prejudice","details","permission"], items:[
+      {q:"intuition", a:0},
+      {q:"outcome", a:1},
+      {q:"pros and cons", a:2},
+      {q:"bias", a:3},
+      {q:"specifics", a:4},
+      {q:"the go-ahead", a:5}
+    ]},
+    {id:"F", type:"mcq", title:"Choose the correct option (тест учителя)", sub:"Те же типы предложений, что были в пробном тесте.", items:[
+      {q:"“Company performance” means:", o:["a presentation of the company on the stage","overall financial outcome of the company: efficiency and ability to make profit","how the customers perceive the company"], a:1, ex:"performance в бизнесе: показатели и результаты, а не выступление."},
+      {q:"OK, let's do this! We've been given the ___ by the CEO.", o:["alternative","go-ahead","way forward","gut feeling"], a:1, ex:"give / be given the go-ahead = дать / получить «добро»."},
+      {q:"After presenting the alternatives, the board took a long time to ___ the option they preferred.", o:["identify","settle on","pull together","drive"], a:1, ex:"settle on = окончательно остановиться на варианте."},
+      {q:"Let's ___ together all the data to take an informed decision.", o:["drive","pull","settle","end"], a:1, ex:"pull together the data = собрать данные."},
+      {q:"We need to identify alternatives before deciding on ___ for the whole team.", o:["the way forward","the go-ahead","a gut feeling","the outcome"], a:0},
+      {q:"After ___ the options very carefully, we would like to inform you of our final decision.", o:["collecting","considering","settling","driving"], a:1, ex:"consider the options carefully. После предлога after глагол в форме -ing."},
+      {q:"Both Oliver and Alex at The Idle Man were very effective at ___.", o:["decision-doing","decision-making","decision-taking","deciding-making"], a:1},
+      {q:"Someone who finds it hard to make decisions is ___.", o:["indecisive","decisive","decided","undecision"], a:0}
+    ]}
+  ]
+},
+{
+  id:"L5", dow:"Пн", day:"07.12", pages:"8.2, Grammar reference с. 124, Review 8", title:"to + infinitive или -ing", sub:"8.2 Grammar · Grammar reference · Review 8 · тест учителя", ready:true,
+  vocab:[
+    {g:"После этих глаголов: to + V", w:[
+      ["choose, decide, hope, learn, manage, offer, plan, prepare, promise, would like","to + V","I decided to wait."],
+      ["want / tell / ask / allow + объект","to + V","She asked me to help."]
+    ]},
+    {g:"После этих глаголов: -ing", w:[
+      ["avoid, consider, (dis)like, enjoy, postpone, recommend, reconsider, risk, suggest","-ing","I suggest talking to him."],
+      ["apologise for, end up, insist on, look forward to, put off, succeed in, think about / of","-ing","You might end up regretting it."],
+      ["be worth, there's no point in, be good at, be afraid of","-ing","It's worth trying."]
+    ]},
+    {g:"Обе формы, смысл меняется", w:[
+      ["remember / forget doing","помнить / забыть, что сделал (прошлое)","I remember discussing it last month."],
+      ["remember / forget to do","не забыть / забыть сделать (будущее)","Don't forget to learn this list."],
+      ["stop doing / stop to do","перестать / остановиться, чтобы сделать"],
+      ["try doing / try to do","попробовать как способ / стараться (трудно)"],
+      ["regret doing / regret to inform","жалеть о сделанном / с сожалением сообщить"],
+      ["go on doing / go on to do","продолжать то же / затем перейти к другому, стать"],
+      ["mean doing / mean to do","означать / намереваться"],
+      ["need to do / needs doing","нужно сделать / нуждается в том, чтобы сделали (пассив)"]
+    ]}
+  ],
+  sections:[
+    {id:"A", type:"mcq", title:"Choose the correct form", sub:"Предложения из урока 8.2, Grammar reference и пробного теста.", items:[
+      {q:"It is worth ___ new ways of thinking.", o:["to try","trying","try","tried"], a:1, ex:"be worth + -ing."},
+      {q:"I suggest ___ to him first.", o:["to talk","talking","talk","that he will talk"], a:1, ex:"suggest + -ing. Нельзя suggest to do."},
+      {q:"Do you ever put off ___ an important decision?", o:["to make","making","make","made"], a:1, ex:"put off (= postpone) + -ing."},
+      {q:"Some people avoid ___ any decision.", o:["to take","taking","take","taken"], a:1, ex:"avoid + -ing."},
+      {q:"Have you ever decided ___ something just following your intuition?", o:["doing","to do","do","done"], a:1, ex:"decide + to + V."},
+      {q:"They went on ___ the issue even though the chair had taken the final decision.", o:["discussing","to discuss"], a:0, ex:"go on + -ing = продолжать то же самое."},
+      {q:"I'm sure he will go on ___ a successful business leader.", o:["being","to be"], a:1, ex:"go on to + V = затем стать, перейти к следующему. Пример прямо из Grammar reference."},
+      {q:"I remember ___ the different options with you last month.", o:["discussing","to discuss"], a:0, ex:"remember + -ing: помню, что уже сделал (last month)."},
+      {q:"Don't forget ___ this list of verbs that take -ing.", o:["learning","to learn"], a:1, ex:"forget to + V = забыть сделать."},
+      {q:"I'll never forget ___ my mentor for the first time.", o:["meeting","to meet"], a:0, ex:"forget + -ing = память о прошлом."},
+      {q:"Don't stop ___ about the pros and cons of unimportant decisions.", o:["thinking","to think"], a:1, ex:"stop to + V = остановиться, чтобы что-то сделать. Здесь: не тормози, чтобы обдумывать мелочи."},
+      {q:"Stop ___ everything so much!", o:["analysing","to analyse"], a:0, ex:"stop + -ing = перестать."},
+      {q:"We should try ___ out our emotions when making key decisions.", o:["leaving","to leave"], a:1, ex:"try to + V = стараться (трудно)."},
+      {q:"Try ___ at a problem from a different perspective.", o:["looking","to look"], a:0, ex:"try + -ing = попробовать как способ."},
+      {q:"I regret not ___ the job in Weimar.", o:["taking","to take"], a:0, ex:"regret + -ing = жалею о прошлом."},
+      {q:"We regret ___ you of our decision.", o:["informing","to inform"], a:1, ex:"regret to inform = с сожалением сообщаем."},
+      {q:"Weighing up the pros and cons means ___ better decisions.", o:["making","to make"], a:0, ex:"mean + -ing = означать."},
+      {q:"Do you mean ___ in this country for long?", o:["staying","to stay"], a:1, ex:"mean to + V = намереваться."},
+      {q:"It's a tough decision that needs ___ about.", o:["thinking","to think"], a:0, ex:"needs + -ing = пассивный смысл (нужно обдумать)."},
+      {q:"You might end up ___ your decision.", o:["regretting","to regret"], a:0, ex:"end up + -ing."},
+      {q:"There's no point in ___ about it that much.", o:["to think","thinking"], a:1, ex:"there's no point in + -ing."},
+      {q:"You should learn ___ your time more effectively.", o:["managing","to manage"], a:1, ex:"learn + to + V."}
+    ]},
+    {id:"B", type:"gap", title:"Tips for critical thinking (8.2, упр. 8)", sub:"Впиши глагол в правильной форме. Где возможны оба варианта, засчитывается любой.", items:[
+      {q:"Thinking critically is a very useful tool when deciding ___ something. (do)", a:["to do"]},
+      {q:"I try ___ my critical thinking for things that matter. (save)", a:["to save"]},
+      {q:"If I started ___ critically about every decision, I would be mentally exhausted. (think)", a:["thinking","to think"]},
+      {q:"Remember ___ to work on your first day? (go)", a:["going"]},
+      {q:"After three months, you probably got better at ___ those decisions. (make)", a:["making"]},
+      {q:"Although we mostly choose ___ things based on habit, … (do)", a:["to do"]},
+      {q:"We want ___ getting 'decision-fatigue'. (avoid)", a:["to avoid"]},
+      {q:"…particularly when we prefer ___ with our instinct. (go)", a:["to go","going"]},
+      {q:"It doesn't really matter what coffee you get. There's no point in ___ about it that much. (think)", a:["thinking"]},
+      {q:"If you bought the wrong kind of car, you would end up ___ a bad decision much more. (regret)", a:["regretting"]}
+    ]},
+    {id:"C", type:"gap", title:"Rewrite the sentences (Review 8, упр. 2)", sub:"Допиши так, чтобы смысл не изменился.", items:[
+      {q:"He didn't finish his course and he's sad about it now. → He regrets ___ his course.", a:["not finishing","not having finished"]},
+      {q:"Why don't you talk to your line manager? → I suggest ___ to your line manager.", a:["talking"]},
+      {q:"We need to discuss the situation. → The situation needs ___.", a:["discussing","to be discussed"]},
+      {q:"I told my manager about the problem. I know I did. → I clearly remember ___ my manager about the problem.", a:["telling"]},
+      {q:"I'm sorry I wasn't there when the meeting started. → I apologise ___ there when the meeting started.", a:["for not being"]},
+      {q:"Would it be a good idea to ask Olga to help? → Is it worth ___ Olga to help?", a:["asking"]}
+    ]},
+    {id:"D", type:"match", title:"Match the halves (тест учителя)", sub:"Смотри и на грамматику, и на смысл.", options:["agreeing to the deal. We are going to make a loss.","to bring all the documents. She is sometimes absent-minded.","postponing the meeting. We would have made it on time.","to rearrange the meeting. I can't make it.","taking that pay cut.","to negotiate the terms but were not successful.","to move the meeting to 5 o'clock."], items:[
+      {q:"The assistant almost forgot", a:1},
+      {q:"They offered", a:6},
+      {q:"I'm afraid that option means", a:4},
+      {q:"It was not worth", a:2},
+      {q:"They tried really hard", a:5},
+      {q:"We regret", a:0},
+      {q:"I need", a:3}
+    ]},
+    {id:"E", type:"mcq", title:"Advice text (тест учителя, вопрос 14)", sub:"Выбери форму для каждого пропуска.", items:[
+      {q:"Plan carefully and you won't regret ___ bad decisions.", o:["to make","making"], a:1, ex:"regret + -ing о сделанном."},
+      {q:"Remember ___ important work in the morning when you are fresh.", o:["to complete","completing"], a:0, ex:"remember to + V = не забудь сделать."},
+      {q:"Try ___ too emotional.", o:["not getting","not to get"], a:1, ex:"try not to + V = старайся не…"},
+      {q:"When an important decision needs ___, take your time.", o:["to take","to be taken"], a:1, ex:"Решение принимают, значит пассив: needs to be taken (или needs taking)."},
+      {q:"I could continue ___ you more tips.", o:["giving","to have given","gave"], a:0},
+      {q:"I recommend ___ these tips into practice.", o:["putting","to put"], a:0, ex:"recommend + -ing."},
+      {q:"Be selective, which means ___ decisions only about important things.", o:["to have made","making"], a:1, ex:"mean + -ing = означать."},
+      {q:"Avoid ___ emotional.", o:["to get","getting","geting"], a:1, ex:"avoid + -ing. Орфография: get → getting."},
+      {q:"Small problems aren't worth ___ upset about.", o:["getting","to get","geting"], a:0}
+    ]}
+  ]
+},
+{
+  id:"L6", dow:"Пн", day:"07.12", pages:"8.3–8.5 и Review 8, с. 82–86, 111", title:"Фразы Unit 8 + письмо + Review 8", sub:"Fact- / emotion-based · relationship-oriented · formal letter", ready:true,
+  vocab:[],
+  sections:[
+    {id:"A", type:"gap", title:"Emotion-based approaches (8.3, упр. 7A)", sub:"Впиши фразу из рамки.", bank:["but I know","even though","I personally","I think","it may have","my instinct would be","they were still"], items:[
+      {q:"___ we had some money problems, they were still great to work with.", a:["even though"]},
+      {q:"Even though we had some money problems, ___ great to work with.", a:["they were still"]},
+      {q:"___ gone over budget, but I know that everyone had a great time.", a:["it may have"]},
+      {q:"It may have gone over budget, ___ that everyone had a great time.", a:["but I know"]},
+      {q:"___ feel that they made a huge contribution to the day.", a:["I personally"]},
+      {q:"___ to go back to them and let them know we've had this conversation.", a:["my instinct would be"]},
+      {q:"___ you're being too harsh.", a:["I think"]}
+    ]},
+    {id:"B", type:"match", title:"Fact-based approaches (8.3, упр. 7B)", sub:"Соедини половинки.", options:["happy in the end, but the figures are a problem.","incredible, but the budget went through the roof!","cloud our judgement.","in black and white.","they were thirty percent over budget."], items:[
+      {q:"It's there", a:3},
+      {q:"I know everyone was", a:0},
+      {q:"We can't let our feelings", a:2},
+      {q:"The fact of the matter is", a:4},
+      {q:"It's true that the event was", a:1}
+    ]},
+    {id:"C", type:"gap", title:"One word in each gap (Review 8, упр. 3)", sub:"Одно слово на пропуск.", items:[
+      {q:"A: Now, even ___ we had some problems, I personally felt that the event was amazing.", a:["though"]},
+      {q:"A: Even though we had some problems, I ___ felt that the event was amazing.", a:["personally"]},
+      {q:"…but we can't let our feelings about money ___ our judgement, can we?", a:["cloud"]},
+      {q:"B: I agree it was great, but the fact of the ___ is we were 40 percent over budget.", a:["matter"]},
+      {q:"A: It's ___ that we spent much more than planned…", a:["true"]},
+      {q:"…but I think you're being too ___. You can't deny that the end result was worth it!", a:["negative"]}
+    ]},
+    {id:"D", type:"mcq", title:"Fact or emotion? (тест учителя)", sub:"Что подходит после but и в мягком возражении.", items:[
+      {q:"It may have gone over budget, but ___", o:["we spent too much money.","I know that everyone had a great time.","they were 30% under."], a:1, ex:"После негатива и but идёт позитив."},
+      {q:"I know everyone was satisfied with the project, but ___", o:["it was really enjoyable.","the figures are the problem.","it wasn't over budget."], a:1, ex:"После позитива и but идёт проблема."},
+      {q:"___ that they were a lot of fun to work with.", o:["I personally feel","Even though we had some money problems,","I know everyone was happy, but the figures are"], a:0},
+      {q:"OK, I agree that we spent too much money, but I think you're being ___", o:["happy in the end.","over the moon.","too negative."], a:2},
+      {q:"My instinct would be to go back to them and let ___", o:["them know our concerns.","them know the figures be a problem.","the budget goes through the roof."], a:0, ex:"let somebody know something."}
+    ]},
+    {id:"E", type:"gap", title:"Relationship-oriented decision-making (Review 8, упр. 4)", sub:"Фразы из 8.4.", bank:["a feeling for","a tricky situation","beyond this","good intentions","I'm not so","it looked like","negatively affected","no easy way","on hold"], items:[
+      {q:"A: There's ___ to say this, so I'll just say it.", a:["no easy way"]},
+      {q:"B: I understand. Initially ___ a good idea, but now I'm not so sure either.", a:["it looked like"]},
+      {q:"B: Initially it looked like a good idea, but now ___ sure either.", a:["I'm not so"]},
+      {q:"A: Absolutely. How do you think we can get ___?", a:["beyond this"]},
+      {q:"A: I'd like to get ___ your priorities.", a:["a feeling for"]},
+      {q:"B: Well, this has ___ our image, so I'd like to avoid further bad publicity.", a:["negatively affected"]},
+      {q:"B: When we started this, we both had ___, didn't we?", a:["good intentions"]},
+      {q:"A: I don't think we can. It's ___ but we can't really put it on hold.", a:["a tricky situation"]},
+      {q:"…but we can't really put it ___ for a few weeks or even a few days.", a:["on hold"]}
+    ]},
+    {id:"F", type:"match", title:"Responses (8.4, упр. 4B)", sub:"Подбери ответ.", options:["OK. That works for me.","I'm not sure. It's a tricky situation.","Neither do I and there's really no need to.","I know we do but I don't know which is best."], items:[
+      {q:"I really don't want us to fall out over this.", a:2},
+      {q:"We need to decide on option A or B.", a:3},
+      {q:"What do you think we can do about this?", a:1},
+      {q:"Let's just decide to postpone our decision.", a:0}
+    ]},
+    {id:"G", type:"mcq", title:"Formal letter (8.5, упр. 1)", sub:"Письмо о централизованных закупках. Выбери вариант.", items:[
+      {q:"Currently, each region makes their own arrangements with suppliers, ___ to duplication.", o:["resulting","causing","leading"], a:2, ex:"lead to + сущ. (result in, cause + сущ. без to)."},
+      {q:"…which is both ___ and inefficient.", o:["costly","cost-cutting","overcharged"], a:0},
+      {q:"Centralised purchasing will enable the company to ___ from lower prices.", o:["benefit","help","advantage"], a:0, ex:"benefit from. С advantage: take advantage of."},
+      {q:"…greater discounts and more ___ terms", o:["happy","agreeable","pleasant"], a:1},
+      {q:"…and to ___ quality across the group.", o:["order","standardise","repair"], a:1},
+      {q:"The company realises that local suppliers have ___ an important part in its success.", o:["done","played","shown"], a:1, ex:"play a part in."},
+      {q:"…and will consider some of them when ___ new central suppliers", o:["selecting","opting","deciding"], a:0, ex:"select + объект; opt for, decide on."},
+      {q:"…providing that they can ___ company requirements.", o:["make","balance","meet"], a:2, ex:"meet requirements."},
+      {q:"We can assure you that these delays will be ___.", o:["minimal","smallest","least"], a:0},
+      {q:"Dear Ms Pagel, … Yours ___, Marc Barber", o:["faithfully","sincerely","truthfully"], a:1, ex:"Имя адресата известно → Yours sincerely. Dear Sir or Madam → Yours faithfully."}
+    ]},
+    {id:"H", type:"match", title:"Letter phrases (тест учителя)", sub:"Соедини начало и конец.", options:["there may be some initial problems.","meeting last week, it has been decided to relocate.","we have decided to change the supplier.","we will be providing more staff training."], items:[
+      {q:"With regard to our", a:1},
+      {q:"In light of these changes,", a:3},
+      {q:"Further to our discussions,", a:2},
+      {q:"As a result of installing the new system,", a:0}
+    ]},
+    {id:"I", type:"gap", title:"Letter phrases (8.5, упр. 2A)", sub:"Впиши слово или фразу из письма.", items:[
+      {q:"___ recent discussions about introducing centralised purchasing, … (2 слова)", a:["further to"]},
+      {q:"…it ___ decided to set up such a system. (2 слова)", a:["has been"]},
+      {q:"Centralised purchasing ___ the company to benefit from lower prices. (2 слова)", a:["will enable"]},
+      {q:"The company will ___ some local suppliers when selecting new central suppliers.", a:["consider"]},
+      {q:"…we can ___ you that these will be minimal.", a:["assure"]},
+      {q:"In ___ of these changes, a webinar training session will take place next month.", a:["view"]},
+      {q:"I would be ___ if you would share this information with all Regional Purchasing Managers.", a:["grateful"]}
+    ]}
+  ]
+}
 ];
 
 /* index items */
@@ -591,7 +974,7 @@ function renderItem(it, S, ctx){
   }
   else if(S.type==="match"){
     const id="sel-"+ctx+"-"+it.id;
-    const sel=h("select",{id},h("option",{value:""},"— выбери —"),...S.options.map((o,i)=>h("option",{value:i},`${"abcdef"[i]}) ${o}`)));
+    const sel=h("select",{id},h("option",{value:""},"— выбери —"),...S.options.map((o,i)=>h("option",{value:i},`${"abcdefghij"[i]}) ${o}`)));
     sel.addEventListener("change",()=>{
       if(isDone()||sel.value==="") return;
       const ok=Number(sel.value)===it.a;
@@ -712,7 +1095,7 @@ function renderLesson(m){
   const p=lessonProgress(L);
   m.append(h("button",{class:"back",type:"button",onclick:()=>setView("home")},"← Все уроки"));
   const head=h("section",{class:"lhead"},
-    h("h2",{},L.title), h("p",{},`${L.sub}. Учебник Business Partner B2+, с. 67–71.`),
+    h("h2",{},L.title), h("p",{},`${L.sub}. Учебник Business Partner B2+: ${L.pages||""}.`),
     h("p",{},"Правильно с первой попытки: +10 XP. Со второй: +5 XP. Упражнение пройдено: +20 XP, без ошибок ещё +20. Урок пройден: +50 XP."));
   m.append(head);
   if(p.pct===100){
@@ -723,6 +1106,7 @@ function renderLesson(m){
         h("button",{class:"btn ghost",onclick:()=>{ L.sections.forEach(S=>S.items.forEach(it=>delete state.items[it.id])); state.replay[L.id]=true; save(); render(); }},"Пройти заново (без XP)"))));
   }
   // vocab
+  if(L.vocab && L.vocab.length){
   const known=VOCAB_IDS.filter(id=>id.startsWith(L.id)&&state.known[id]).length;
   const totalW=VOCAB_IDS.filter(id=>id.startsWith(L.id)).length;
   const vsec=h("section",{class:"card"},
@@ -750,14 +1134,15 @@ function renderLesson(m){
     vsec.append(h("div",{class:"vgroup"},h("h4",{},g.g),grid));
   });
   m.append(vsec);
+  }
   // exercises
   L.sections.forEach(S=>{
     const done=S.items.filter(it=>state.items[it.id]&&state.items[it.id].d).length;
     const sec=h("section",{class:"card"},
       h("div",{class:"sec-h"},h("h3",{},h("span",{class:"sec-tag"},S.id),S.title),h("small",{class:"num"},`${done} / ${S.items.length}`)),
       h("p",{class:"sec-sub"},S.sub));
-    if(S.type==="gap") sec.append(renderBank(S));
-    if(S.type==="match") sec.append(h("div",{class:"bank"},...S.options.map((o,i)=>h("span",{style:"padding:3px 6px;font-size:14px"},`${"abcdef"[i]}) ${o}`))));
+    if(S.type==="gap" && S.bank) sec.append(renderBank(S));
+    if(S.type==="match") sec.append(h("div",{class:"bank"},...S.options.map((o,i)=>h("span",{style:"padding:3px 6px;font-size:14px"},`${"abcdefghij"[i]}) ${o}`))));
     const items=h("div",{class:"items"});
     S.items.forEach(it=>items.append(renderItem(it,S,"lesson")));
     sec.append(items);
@@ -786,7 +1171,7 @@ function renderMistakes(m){
   ids.forEach(id=>{ const x=INDEX[id]; if(!x) return; const k=x.L.id+"-"+x.S.id; (bySec[k]=bySec[k]||{L:x.L,S:x.S,ids:[]}).ids.push(id); });
   Object.values(bySec).forEach(({L,S,ids})=>{
     const sec=h("section",{class:"card"},h("div",{class:"sec-h"},h("h3",{},h("span",{class:"sec-tag"},S.id),S.title),h("small",{},`${L.title}`)));
-    if(S.type==="gap") sec.append(renderBank(S));
+    if(S.type==="gap" && S.bank) sec.append(renderBank(S));
     const items=h("div",{class:"items"});
     ids.forEach(id=>items.append(renderItem(INDEX[id].it,S,"review")));
     sec.append(items); m.append(sec);
@@ -795,7 +1180,7 @@ function renderMistakes(m){
 }
 
 function renderBadges(m){
-  const got=state.badges.length;
+  const got=BADGES.filter(b=>state.badges.includes(b.id)).length;
   const grid=h("div",{class:"badges"});
   BADGES.forEach(b=>grid.append(h("div",{class:"badge"+(state.badges.includes(b.id)?" got":"")},h("div",{class:"ico"},b.ico),h("div",{},h("b",{},b.name),h("span",{},b.desc)))));
   const li=levelIdx(state.xp);
