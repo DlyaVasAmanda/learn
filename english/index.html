@@ -263,6 +263,7 @@ const BADGES = [
   {id:"L4",     ico:"8",  name:"Decision-maker",      desc:"Пройти урок 4 (лексика Unit 8)"},
   {id:"L5",     ico:"ing",name:"-ing или to",         desc:"Пройти урок 5 (грамматика Unit 8)"},
   {id:"L6",     ico:"8+", name:"Дипломат",            desc:"Пройти урок 6 (фразы и письмо Unit 8)"},
+  {id:"L7",     ico:"★",  name:"Готов к тесту",       desc:"Пройти финальный тест по слабым местам"},
   {id:"lvl4",   ico:"A",  name:"Аналитик",            desc:"Дойти до уровня Analyst"}
 ];
 
@@ -745,6 +746,104 @@ const LESSONS = [
       {q:"I would be ___ if you would share this information with all Regional Purchasing Managers.", a:["grateful"]}
     ]}
   ]
+},
+{
+  id:"L7", dow:"Вт", day:"08.12", pages:"задания составлены по твоим ошибкам в уроках 1–6", title:"Финальный тест: слабые места", sub:"Только темы, где были ошибки. Новые предложения, тот же формат", ready:true,
+  vocab:[],
+  sections:[
+    {id:"A", type:"mcq", title:"Mixed conditionals", sub:"Сначала определи: к какому времени относится условие, к какому результат.", items:[
+      {q:"If she ___ so shy, she would have spoken at yesterday's meeting.", o:["isn't","weren't","won't be","wouldn't be"], a:1, ex:"Застенчива всегда (сейчас) → результат вчера: If + Past Simple, would have + V3."},
+      {q:"If we had hired more staff last year, we ___ so overworked now.", o:["wouldn't be","wouldn't have been","aren't","won't be"], a:0, ex:"Прошлое → сейчас (now): would + V."},
+      {q:"If I ___ the job in Berlin, I would be living in Germany now.", o:["took","had taken","would take","have taken"], a:1, ex:"Условие в прошлом → Past Perfect."},
+      {q:"He ___ the contract last month if he spoke better English.", o:["would sign","would have signed","signed","had signed"], a:1, ex:"Плохой английский (всегда) → результат в прошлом (last month)."},
+      {q:"If the company weren't so successful, it ___ able to buy its rival in 2020.", o:["wouldn't be","wouldn't have been","isn't","won't be"], a:1, ex:"Успешна сейчас → прошлое (in 2020): would have + V3."},
+      {q:"If they ___ a risk assessment, the factory wouldn't be closed today.", o:["did","had done","have done","would do"], a:1, ex:"Прошлое действие → результат today."}
+    ]},
+    {id:"B", type:"mcq", title:"Alternatives to if", sub:"Каждое слово задаёт свой оттенок условия.", items:[
+      {q:"You can borrow my laptop ___ you bring it back tomorrow.", o:["provided that","unless","in case of","even if"], a:0, ex:"provided that = только при условии."},
+      {q:"Take an umbrella ___ it rains.", o:["in case","in case of","unless","provided"], a:0, ex:"in case + предложение = на всякий случай, заранее."},
+      {q:"___ fire, do not use the lifts.", o:["In case","In case of","Unless","Even if"], a:1, ex:"in case of + существительное (объявления, таблички)."},
+      {q:"We won't sign the deal ___ they lower the price.", o:["unless","as long as","in case","even"], a:0, ex:"unless = если не."},
+      {q:"A: Will you work this weekend? B: Not ___ my boss asks me to.", o:["if","unless","provided","in case"], a:1, ex:"Not unless = только если."},
+      {q:"___ the weather is bad, the event will go ahead.", o:["Even if","Unless","In case of","Provided"], a:0, ex:"even if = даже если."},
+      {q:"You'll pass the test ___ you revise your weak spots.", o:["as long as","even if","in case of","unless"], a:0, ex:"as long as = при условии, что."},
+      {q:"All visitors must wear a helmet, ___ they enter the production area.", o:["whether or not","unless","in case of","provided"], a:0, ex:"whether or not = независимо от того."}
+    ]},
+    {id:"C", type:"gap", title:"Risk vocabulary (Unit 7)", sub:"Впиши слово или фразу из рамки.", bank:["poses","suffered","analysis","resilient","catastrophic","probability","involved","the unexpected","damage limitation","establish"], items:[
+      {q:"Heavy traffic ___ a real threat to our delivery times.", a:["poses"]},
+      {q:"The warehouse ___ serious damage in the flood.", a:["suffered"]},
+      {q:"Before we start, we need to carry out a risk ___.", a:["analysis"]},
+      {q:"The new building is ___: it can recover quickly after an earthquake.", a:["resilient"]},
+      {q:"If the server fails during the launch, the effect would be ___.", a:["catastrophic"]},
+      {q:"There's a high level of ___ that prices will rise next year.", a:["probability"]},
+      {q:"Person(s) ___: two warehouse workers.", a:["involved"]},
+      {q:"We can't plan for everything, so we should expect ___.", a:["the unexpected"]},
+      {q:"The product has already failed, so now we're just doing ___.", a:["damage limitation"]},
+      {q:"We need to ___ which risks we're facing.", a:["establish"]}
+    ]},
+    {id:"D", type:"gap", title:"Word building", sub:"Образуй нужную форму от слова в скобках.", items:[
+      {q:"We had too many budget ___ to choose the expensive option. (CONSTRAIN)", a:["constraints"]},
+      {q:"There are several ___ to this plan. (ALTERNATE)", a:["alternatives"]},
+      {q:"We were wrong. We need to ___ our decision. (CONSIDER)", a:["reconsider"]},
+      {q:"After careful ___, we decided to stay. (CONSIDER)", a:["consideration"]},
+      {q:"The machine needs a full ___ before we use it again. (EXAMINE)", a:["examination"]},
+      {q:"The final ___ is up to the CEO. (DECIDE)", a:["decision"]},
+      {q:"She's very ___: she can never make up her mind. (DECIDE)", a:["indecisive"]},
+      {q:"Trust your gut ___. (FEEL)", a:["feeling"]},
+      {q:"Good decision-___ is a key skill for managers. (MAKE)", a:["making"]},
+      {q:"The CEO is the main decision-___ in the company. (MAKE)", a:["maker"]}
+    ]},
+    {id:"E", type:"gap", title:"Decision phrases (Unit 8)", sub:"Впиши фразу из рамки.", bank:["pull together","the go-ahead","settle on","the way forward","a gut feeling","end up","evaluate","insight"], items:[
+      {q:"We can't start the project until the board gives us ___.", a:["the go-ahead"]},
+      {q:"Let's ___ all the sales figures before the meeting.", a:["pull together"]},
+      {q:"It took us weeks to ___ the cheaper supplier.", a:["settle on"]},
+      {q:"I believe online sales are ___ for our shop.", a:["the way forward"]},
+      {q:"I had ___ that the deal was too good to be true.", a:["a gut feeling"]},
+      {q:"If you never decide anything, you'll ___ letting others decide for you.", a:["end up"]},
+      {q:"After six months, we need to ___ and monitor the solution.", a:["evaluate"]},
+      {q:"Her intuition, or ___, helped her choose the right candidate.", a:["insight"]}
+    ]},
+    {id:"F", type:"gap", title:"Rewrite the sentences", sub:"Допиши так, чтобы смысл не изменился. Самое слабое место, внимательно.", items:[
+      {q:"I'm sorry I didn't call you. → I apologise ___ you.", a:["for not calling"]},
+      {q:"Why don't we take a break? → I suggest ___ a break.", a:["taking"]},
+      {q:"Someone must check the report. → The report needs ___.", a:["checking","to be checked"]},
+      {q:"I'm sad that I didn't learn German. → I regret ___ German.", a:["not learning","not having learned","not having learnt"]},
+      {q:"Would it help to call the client? → Is it worth ___ the client?", a:["calling"]},
+      {q:"I locked the door. I'm sure I did. → I remember ___ the door.", a:["locking"]},
+      {q:"Don't forget: call the bank tomorrow! → Remember ___ the bank tomorrow.", a:["to call"]},
+      {q:"He kept arguing and in the end he lost the client. → He ended up ___ the client.", a:["losing"]}
+    ]},
+    {id:"G", type:"mcq", title:"-ing or to + V: meaning", sub:"Где возможны обе формы, решает смысл.", items:[
+      {q:"Accepting this offer would mean ___ to Prague.", o:["moving","to move"], a:0, ex:"mean + -ing = означать, влечь за собой."},
+      {q:"On her way to work, she stopped ___ a coffee.", o:["buying","to buy"], a:1, ex:"stop to + V = остановиться, чтобы сделать. stop buying = перестать покупать."},
+      {q:"We tried really hard ___ a lower price, but they refused.", o:["to negotiate","negotiating"], a:0, ex:"try to + V = стараться (и не получилось)."},
+      {q:"I'm ill, so I need ___ the meeting.", o:["to cancel","cancelling"], a:0},
+      {q:"We regret ___ this supplier. Their quality is terrible.", o:["choosing","to choose"], a:0, ex:"regret + -ing = жалеть о сделанном."},
+      {q:"It's not worth ___ about small mistakes.", o:["worrying","to worry"], a:0}
+    ]},
+    {id:"H", type:"gap", title:"Discussing decisions (8.3–8.4)", sub:"Впиши фразу из рамки.", bank:["fact of the matter","true","too negative","may have","personally","no easy way","looked like","beyond this","let them know"], items:[
+      {q:"It ___ been expensive, but the results were worth it.", a:["may have"]},
+      {q:"I ___ feel that the team did a great job.", a:["personally"]},
+      {q:"The ___ is we are 20 percent over budget.", a:["fact of the matter"]},
+      {q:"It's ___ that the launch was a success, but costs went through the roof.", a:["true"]},
+      {q:"I agree we made mistakes, but I think you're being ___.", a:["too negative"]},
+      {q:"There's ___ to say this, so I'll just say it.", a:["no easy way"]},
+      {q:"Initially it ___ a good idea, but now I'm not so sure.", a:["looked like"]},
+      {q:"How do you think we can get ___?", a:["beyond this"]},
+      {q:"My instinct would be to call them and ___ our concerns.", a:["let them know"]}
+    ]},
+    {id:"I", type:"mcq", title:"Formal letter", sub:"Устойчивые сочетания официального письма.", items:[
+      {q:"Dear Mr Novak, … Yours ___", o:["faithfully","sincerely"], a:1, ex:"Имя известно → sincerely."},
+      {q:"Dear Sir or Madam, … Yours ___", o:["faithfully","sincerely"], a:0, ex:"Имя неизвестно → faithfully."},
+      {q:"The old system was slow, ___ to delays.", o:["resulting","leading","causing"], a:1, ex:"lead to · result in · cause + сущ."},
+      {q:"The new contract will help us ___ from lower prices.", o:["benefit","advantage","profit of"], a:0, ex:"benefit from · take advantage of."},
+      {q:"All suppliers must ___ our quality requirements.", o:["make","meet","do"], a:1},
+      {q:"We managed to negotiate more ___ terms.", o:["agreeable","pleasant","happy"], a:0},
+      {q:"We can ___ you that the delays will be minimal.", o:["assure","ensure","insure"], a:0, ex:"assure someone = заверить кого-то."},
+      {q:"In ___ of these changes, staff training will be provided.", o:["view","regard","result"], a:0, ex:"In view of = ввиду, в связи с."},
+      {q:"Local partners have ___ an important part in our growth.", o:["played","done","made"], a:0, ex:"play a part in."}
+    ]}
+  ]
 }
 ];
 
@@ -1100,7 +1199,7 @@ function renderLesson(m){
   m.append(head);
   if(p.pct===100){
     m.append(h("div",{class:"done-banner"},
-      h("div",{},h("b",{},"Урок пройден. "),`Ошибок к повтору: ${state.mistakes.filter(id=>id.startsWith(L.id)).length}.`),
+      h("div",{},h("b",{},"Урок пройден. "),(()=>{ let n=0,f=0; L.sections.forEach(S=>S.items.forEach(it=>{n++; const st=state.items[it.id]; if(st&&st.ok&&!st.t) f++;})); return `С первой попытки: ${f} из ${n} (${Math.round(f/n*100)}%). Ошибок к повтору: ${state.mistakes.filter(id=>id.startsWith(L.id+"-")).length}.`; })()),
       h("div",{style:"display:flex;gap:8px;flex-wrap:wrap"},
         h("button",{class:"btn",onclick:()=>setView("mistakes")},"Повторить ошибки"),
         h("button",{class:"btn ghost",onclick:()=>{ L.sections.forEach(S=>S.items.forEach(it=>delete state.items[it.id])); state.replay[L.id]=true; save(); render(); }},"Пройти заново (без XP)"))));
