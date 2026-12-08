@@ -264,6 +264,7 @@ const BADGES = [
   {id:"L5",     ico:"ing",name:"-ing или to",         desc:"Пройти урок 5 (грамматика Unit 8)"},
   {id:"L6",     ico:"8+", name:"Дипломат",            desc:"Пройти урок 6 (фразы и письмо Unit 8)"},
   {id:"L7",     ico:"★",  name:"Готов к тесту",       desc:"Пройти финальный тест по слабым местам"},
+  {id:"L8",     ico:"Z",  name:"Зачёт-тренировка",    desc:"Пройти тест в формате зачёта"},
   {id:"lvl4",   ico:"A",  name:"Аналитик",            desc:"Дойти до уровня Analyst"}
 ];
 
@@ -844,6 +845,76 @@ const LESSONS = [
       {q:"Local partners have ___ an important part in our growth.", o:["played","done","made"], a:0, ex:"play a part in."}
     ]}
   ]
+},
+{
+  id:"L8", dow:"Вт", day:"08.12", pages:"формат зачёта, новые предложения", title:"Тест в формате зачёта", sub:"Первая буква, правда / неправда, выпадающие списки, глаголы в скобках", ready:true,
+  vocab:[],
+  sections:[
+    {id:"A", type:"define", title:"Fill in the missing word. The first letter is given.", sub:"Напиши слово целиком.", items:[
+      {q:"The storm p___ a serious threat to the harbour.", a:["poses"]},
+      {q:"The new hospital was designed to be r___, so it can recover quickly after an earthquake.", a:["resilient"]},
+      {q:"A sudden drop in share prices made the market very v___.", a:["volatile"]},
+      {q:"She had a g___ feeling that the candidate wasn't telling the truth.", a:["gut"]},
+      {q:"Before the launch, we carried out a detailed risk a___.", a:["analysis"]},
+      {q:"After three months, we will e___ and monitor the new system.", a:["evaluate"]}
+    ]},
+    {id:"B", type:"mcq", title:"True or false?", sub:"Правда или неправда.", items:[
+      {q:"An accident report should include recommendations on how to avoid the accident in the future.", o:["Pravda","Nepravda"], a:0},
+      {q:"A formal letter that starts with “Dear Sir or Madam” ends with “Yours sincerely”.", o:["Pravda","Nepravda"], a:1, ex:"Dear Sir or Madam → Yours faithfully."},
+      {q:"A risk-tolerant person usually deals with problems as they arise.", o:["Pravda","Nepravda"], a:0},
+      {q:"The two axes of a risk assessment matrix are cost and time.", o:["Pravda","Nepravda"], a:1, ex:"Оси: probability (вероятность) и impact (последствия)."},
+      {q:"An accident report should use emotional language to show how serious the incident was.", o:["Pravda","Nepravda"], a:1, ex:"Отчёт пишут формально и объективно, только факты."}
+    ]},
+    {id:"C", type:"mcq", title:"Choose the correct option.", sub:"Альтернативы if.", items:[
+      {q:"The flight will leave on time ___ the weather is good.", o:["provided","unless","although","in case"], a:0},
+      {q:"Bring some cash ___ the card machine doesn't work.", o:["in case","provided","unless","although"], a:0},
+      {q:"We'll lose the client ___ we deliver by Friday.", o:["unless","provided","in case","although"], a:0},
+      {q:"The meeting will go ahead ___ the CEO can't come.", o:["even if","unless","provided","in case of"], a:0},
+      {q:"___ emergency, press the red button.", o:["In case of","In case","Unless","Provided"], a:0}
+    ]},
+    {id:"D", type:"gap", title:"Second, third or mixed conditional", sub:"Поставь глагол в скобках в правильную форму. Апостроф можно ставить.", items:[
+      {q:"If I had more free time, I ___ (learn) Spanish.", a:["would learn","'d learn"]},
+      {q:"If we had booked earlier, we ___ (get) cheaper tickets.", a:["would have got","would have gotten","'d have got"]},
+      {q:"She ___ (be) a manager now if she had accepted the promotion last year.", a:["would be","'d be"]},
+      {q:"If he weren't so impatient, he ___ (not lose) the deal yesterday.", a:["wouldn't have lost","would not have lost"]},
+      {q:"If they ___ (not cut) the budget last year, the project would be finished by now.", a:["hadn't cut","had not cut"]},
+      {q:"If it ___ (not be) so expensive to rent offices here, we would have moved to the city centre years ago.", a:["weren't","wasn't","were not","was not"]}
+    ]},
+    {id:"E", type:"gap", title:"to + infinitive or -ing", sub:"Поставь глагол в скобках в правильную форму.", items:[
+      {q:"We can't afford ___ (lose) this client.", a:["to lose"]},
+      {q:"I really enjoy ___ (work) with international teams.", a:["working"]},
+      {q:"They agreed ___ (share) the costs.", a:["to share"]},
+      {q:"Would you mind ___ (send) me the report again?", a:["sending"]},
+      {q:"He finally managed ___ (finish) the project on time.", a:["to finish"]},
+      {q:"Have you considered ___ (move) to a smaller office?", a:["moving"]},
+      {q:"I look forward to ___ (hear) from you.", a:["hearing"]},
+      {q:"She refused ___ (sign) the contract.", a:["to sign"]}
+    ]},
+    {id:"F", type:"mcq", title:"Choose the correct option.", sub:"Лексика Unit 7–8.", items:[
+      {q:"The new marketing strategy will ___ growth next year.", o:["drive","pull","settle"], a:0},
+      {q:"We need a cheaper ___. The current supplier is too expensive.", o:["alternative","constraint","consideration"], a:0},
+      {q:"After a long discussion, the team ___ the second proposal.", o:["settled on","pulled together","drove"], a:0},
+      {q:"I'd like to get a ___ for your priorities.", o:["feeling","sense of","view"], a:0},
+      {q:"Let's put the decision on ___ until next month.", o:["hold","wait","pause"], a:0},
+      {q:"The fact of the ___ is that we missed the deadline.", o:["matter","truth","point"], a:0},
+      {q:"If the system fails during the launch, the impact would be ___.", o:["catastrophic","likely","urgent"], a:0},
+      {q:"There's a high ___ that it will rain during the event.", o:["probability","impact","radar"], a:0}
+    ]},
+    {id:"G", type:"match", title:"Accident report: which section?", sub:"В какой раздел отчёта относится каждая строка.", options:["Date, time and location","Person(s) involved","Full details of the incident","Injuries and treatment","Causes of the incident","How to avoid it in future"], items:[
+      {q:"Friday 3 March, 2:15 p.m., Loading bay 4", a:0},
+      {q:"Anna Kowalska, warehouse assistant", a:1},
+      {q:"While moving boxes, she slipped and fell against a shelf.", a:2},
+      {q:"She cut her arm and was taken to hospital.", a:3},
+      {q:"The floor was wet because a bottle of cleaning liquid had leaked.", a:4},
+      {q:"Staff should check the floor and remove spills immediately.", a:5}
+    ]},
+    {id:"H", type:"gap", title:"Complete with ONE word.", sub:"Одно слово на пропуск.", items:[
+      {q:"We need to be prepared ___ all eventualities.", a:["for"]},
+      {q:"The board finally gave us the go-___.", a:["ahead"]},
+      {q:"We can't plan for everything, so we should expect the ___.", a:["unexpected"]},
+      {q:"He couldn't decide, so he ended ___ leaving the decision to his boss.", a:["up"]}
+    ]}
+  ]
 }
 ];
 
@@ -852,7 +923,14 @@ const INDEX = {};
 const VOCAB_IDS = [];
 LESSONS.forEach(L=>{
   if(!L.ready) return;
-  L.sections.forEach(S=>S.items.forEach((it,i)=>{ it.id=`${L.id}-${S.id}${i+1}`; it.n=i+1; INDEX[it.id]={L,S,it}; }));
+  L.sections.forEach(S=>S.items.forEach((it,i)=>{
+    it.id=`${L.id}-${S.id}${i+1}`; it.n=i+1; INDEX[it.id]={L,S,it};
+    if(L.id==="L8" && S.type==="mcq" && it.o[0]!=="Pravda"){
+      let seed=0; for(const ch of it.id) seed=(seed*31+ch.charCodeAt(0))%9973;
+      const correct=it.o[it.a]; const arr=it.o.map((o,k)=>[o,(seed*(k+7)*2654435761)%1000]);
+      arr.sort((x,y)=>x[1]-y[1]); it.o=arr.map(x=>x[0]); it.a=it.o.indexOf(correct);
+    }
+  }));
   L.vocab.forEach((g,gi)=>g.w.forEach((w,wi)=>{ const id=`${L.id}-v${gi}-${wi}`; w.id=id; VOCAB_IDS.push(id); }));
 });
 
